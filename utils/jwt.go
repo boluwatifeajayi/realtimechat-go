@@ -1,6 +1,8 @@
 package utils
 
 import (
+	"log"
+	"os"
 	"time"
 
 	"golang.org/x/crypto/bcrypt"
@@ -8,7 +10,15 @@ import (
 	"github.com/dgrijalva/jwt-go"
 )
 
-var jwtKey = []byte("your_secret_key")
+var jwtKey = loadJWTKey()
+
+func loadJWTKey() []byte {
+	key := os.Getenv("JWT_SECRET")
+	if key == "" {
+		log.Fatal("JWT_SECRET is not set")
+	}
+	return []byte(key)
+}
 
 // HashPassword hashes the given password using bcrypt
 func HashPassword(password string) string {

@@ -2,6 +2,7 @@ package controllers
 
 import (
 	"context"
+	"log"
 	"net/http"
 	"time"
 
@@ -41,7 +42,13 @@ func Register(c *gin.Context, userCollection *mongo.Collection) {
 	if user.ProfilePic == "" {
 		user.ProfilePic = "https://www.shutterstock.com/image-vector/user-profile-icon-vector-avatar-600nw-2247726673.jpg"
 	} else {
-		user.ProfilePic = utils.UploadToCloudinary(user.ProfilePic)
+		profilePic, err := utils.UploadToCloudinary(user.ProfilePic)
+		if err != nil {
+			log.Println("profile picture upload failed:", err)
+			c.JSON(http.StatusInternalServerError, gin.H{"error": "Could not upload profile picture"})
+			return
+		}
+		user.ProfilePic = profilePic
 	}
 
 	user.JoinDate = time.Now()
