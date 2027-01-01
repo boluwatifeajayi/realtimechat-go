@@ -4,6 +4,19 @@
 
 This document provides detailed information about the Chat App API, including endpoints, request/response formats, and examples. The API is built using Go and Gin web framework and can be run locally for development and testing purposes.
 
+## Running locally
+
+You need Go 1.22 or newer and a MongoDB database (local or Atlas).
+
+```bash
+git clone https://github.com/boluwatifeajayi/realtimechat-go.git
+cd realtimechat-go
+cp .env.example .env   # then fill in MONGO_URI, CLOUDINARY_URL and JWT_SECRET
+go run main.go
+```
+
+The server listens on port 8080.
+
 ## Base URL
 
 ```
